@@ -1,0 +1,57 @@
+first for user employee, after login it will direct to dashboard with sidebar, I want to display the current sent ticket to maintenance team in dashboard and if none display none, then it has a file ticket system that able to send request to maintenance team, the form to fill up of user employee has a different categories example, floor, wall, ceiling, wirings, etc. others.., then it has able to upload image direct from camera capture then once submit it has a status display open, close, then also display the history sent request then it tell how many before the user employee request like if there if before there request, like if there are 8th pending open, I want it has a reference number, then in admin dashboard it all the sent employee ticket it will be based on priority level then in sidebar maybe the history, employee list and there history, etc.,
+
+
+first create the user employee ui, I want to limit the file code upto 4 file code if possible
+
+here is my sql:
+here is my dbcontroller.php:
+here is my index.php:
+
+<?php
+class DBController {
+    private $host = "localhost";
+    private $user = "root";
+    private $password = "";
+    private $database = "jzgmsat_maintenance_system";
+    private $conn;
+    
+    function __construct() {
+        $this->conn = $this->connectDB();
+    }
+    
+    function connectDB() {
+        $conn = mysqli_connect($this->host, $this->user, $this->password, $this->database);
+        if (!$conn) {
+            die("Connection failed: " . mysqli_connect_error());
+        }
+        return $conn;
+    }
+    
+    function runQuery($query) {
+        $result = mysqli_query($this->conn, $query);
+        return $result;
+    }
+    
+    function numRows($query) {
+        $result = mysqli_query($this->conn, $query);
+        $rowcount = mysqli_num_rows($result);
+        return $rowcount;
+    }
+    
+    function insertQuery($query) {
+        $result = mysqli_query($this->conn, $query);
+        if ($result) {
+            return mysqli_insert_id($this->conn);
+        }
+        return false;
+    }
+    
+    function escapeString($value) {
+        return mysqli_real_escape_string($this->conn, $value);
+    }
+    
+    function closeDB() {
+        mysqli_close($this->conn);
+    }
+}
+?>
